@@ -1,5 +1,7 @@
 <?php
 session_start();
+session_regenerate_id(true); // Prevent session fixation
+
 
 // If user not logged in, redirect to login page
 if (!isset($_SESSION['user_id'])) {

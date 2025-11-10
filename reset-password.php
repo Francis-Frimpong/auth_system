@@ -1,8 +1,14 @@
 <?php
+
 include 'db-connect.php'; // PDO connection
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email']);
+     session_start();
+    
+    if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+        die("Invalid CSRF token");
+    }
+    $email = filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL);
     $new_password = $_POST['new_password'];
 
     if (empty($email) || empty($new_password)) {
